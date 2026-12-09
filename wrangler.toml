@@ -4,6 +4,6 @@ compatibility_date = "2026-12-09"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "advent-calendar-db"
+database_name = "christmas-sol"
 database_id = "2788f941-181f-442c-8e86-7700a9b812d1"
 migrations_dir = "migrations"
