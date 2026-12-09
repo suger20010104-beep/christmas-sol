@@ -11,7 +11,7 @@ const fromHex = s => new Uint8Array((s.match(/.{2}/g)||[]).map(x=>parseInt(x,16)
 const randomHex = n => { const b=new Uint8Array(n); crypto.getRandomValues(b); return hex(b); };
 export async function hashPw(pw, salt) {
   const key = await crypto.subtle.importKey("raw", encoder.encode(pw), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits({name:"PBKDF2",salt:fromHex(salt),iterations:210000,hash:"SHA-256"},key,256);
+  const bits = await crypto.subtle.deriveBits({name:"PBKDF2",salt:fromHex(salt),iterations:100000,hash:"SHA-256"},key,256);
   return hex(bits);
 }
 export function same(a,b) {
